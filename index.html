@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Stickman Skit Studio — Muse-এর জন্য ফ্রি স্কিল</title>
+<meta name="description" content="Muse স্কিল: zip ডাউনলোড করে master prompt-সহ আপনার Muse-কে দিন — সে নিজে সেটআপ করে ১০–১৫ সেকেন্ডের vertical stickman comedy video বানিয়ে দেবে। ফ্রি ডাউনলোড।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --bg:#fbf3e4; --paper:#fffaf0; --ink:#4a3226; --muted:#6f5542;
+  --yellow:#f6c453; --coral:#c94a30; --teal:#55703f;
+  --sky:#f8e7cf; --stage:#f8e7cf; --line:#4a3226; --code-bg:#3b2a20; --code-ink:#ffe3b3;
+  --shadow:6px 6px 0 var(--ink); --card-shadow:5px 5px 0 rgba(74,50,38,.85);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#241a14; --paper:#32241b; --ink:#f7ead9; --muted:#cbb49c;
+    --sky:#3d2c20; --stage:#f8e7cf; --line:#d9c3a5; --code-bg:#1c130e;
+    --shadow:6px 6px 0 rgba(0,0,0,.65); --card-shadow:5px 5px 0 rgba(0,0,0,.6);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Hind Siliguri",system-ui,sans-serif;
+  background:
+    radial-gradient(circle, rgba(74,50,38,.11) 1.2px, transparent 1.3px) 0 0/26px 26px,
+    var(--bg);
+  color:var(--ink); line-height:1.65; font-size:17px;
+  padding-bottom:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+}
+@media (prefers-color-scheme: dark){
+  body{background:radial-gradient(circle, rgba(247,234,217,.08) 1.2px, transparent 1.3px) 0 0/26px 26px, var(--bg);}
+}
+.wrap{max-width:1020px;margin:0 auto;padding:0 18px 70px}
+h1,h2,h3{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;line-height:1.25}
+a{color:inherit}
+mark{background:var(--yellow);color:#4a3226;padding:0 .28em;border-radius:.3em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.9em}
+
+/* ---------- hero ---------- */
+.hero{padding:44px 0 10px;text-align:center}
+.badge{
+  display:inline-block;background:var(--ink);color:var(--yellow);
+  font-weight:700;font-size:.92rem;padding:5px 16px;border-radius:999px;
+  transform:rotate(-1.5deg);letter-spacing:.02em;
+}
+@media (prefers-color-scheme: dark){.badge{background:var(--yellow);color:#4a3226}}
+.hero h1{font-size:clamp(2.5rem,8.5vw,4.6rem);font-weight:800;margin:16px 0 6px;letter-spacing:-.01em}
+.hero h1 .hl{background:linear-gradient(transparent 58%, var(--yellow) 58%);padding:0 .08em}
+.hero .tag{font-size:clamp(1.05rem,3.4vw,1.3rem);font-weight:600;max-width:640px;margin:0 auto}
+.hero .sub{color:var(--muted);max-width:600px;margin:10px auto 0}
+
+.stage{
+  margin:30px auto 6px;max-width:760px;background:var(--stage);
+  border:3px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+  padding:18px 10px 8px;position:relative;overflow:hidden;
+}
+.stage svg.scene{width:100%;height:auto;display:block}
+.caption-bar{
+  display:inline-block;background:#3b2a20;color:#fff6e8;font-family:"Baloo Da 2",sans-serif;
+  font-weight:800;font-size:clamp(1rem,3.6vw,1.35rem);padding:6px 20px;border-radius:12px;
+  margin:4px auto 14px;transform:rotate(-.6deg);
+}
+.caption-bar b{color:var(--yellow)}
+.muse-chip{
+  position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:8px;z-index:2;
+  background:var(--paper);border:2.5px solid var(--line);border-radius:999px;
+  padding:4px 14px 4px 5px;font-weight:700;font-size:.9rem;color:var(--ink);
+}
+.muse-chip svg{width:34px;height:34px;display:block}
+
+.dl-zone{margin:26px auto 0;max-width:560px}
+.dl-btn{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  background:var(--yellow);color:#4a3226;text-decoration:none;
+  font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:clamp(1.15rem,4vw,1.45rem);
+  padding:16px 26px;border:3px solid #4a3226;border-radius:18px;
+  box-shadow:6px 6px 0 #4a3226;transition:transform .12s, box-shadow .12s;min-height:64px;
+}
+.dl-btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #4a3226}
+.dl-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #4a3226}
+.dl-btn svg{width:28px;height:28px;flex:none}
+.dl-note{margin-top:12px;font-weight:600;color:var(--muted);font-size:.98rem}
+.dl-note .warn{color:var(--coral);font-weight:700}
+
+.specs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px auto 0;max-width:760px}
+.spec{
+  background:var(--paper);border:2.5px solid var(--line);border-radius:999px;
+  padding:5px 16px;font-weight:700;font-size:.95rem;
+}
+.spec b{color:var(--teal)}
+
+/* ---------- sections ---------- */
+section{margin-top:58px}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-head .num{
+  flex:none;width:46px;height:46px;border-radius:50%;background:var(--coral);color:#fff;
+  border:3px solid var(--line);display:grid;place-items:center;
+  font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:1.3rem;transform:rotate(-4deg);
+}
+.sec-head h2{font-size:clamp(1.55rem,5vw,2.1rem);font-weight:800}
+.sec-head p{color:var(--muted);font-weight:500}
+.sub-head{margin:30px 0 22px;font-size:1.3rem}
+.sub-head.tight{margin-bottom:6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.card{
+  background:var(--paper);border:3px solid var(--line);border-radius:18px;
+  padding:20px 18px;box-shadow:var(--card-shadow);
+}
+.card .ico{font-size:1.9rem;line-height:1;margin-bottom:10px}
+.card h3{font-size:1.18rem;margin-bottom:5px}
+.card p{color:var(--muted);font-size:.98rem}
+
+.beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.beat{border:3px solid var(--line);border-radius:18px;padding:18px;background:var(--paper);position:relative}
+.beat .step{
+  position:absolute;top:-14px;left:14px;background:var(--teal);color:#fff;font-weight:800;
+  font-family:"Baloo Da 2",sans-serif;padding:1px 14px;border-radius:999px;border:2.5px solid var(--line);font-size:.9rem;
+}
+.beat h3{margin-top:8px;font-size:1.15rem}
+.beat p{color:var(--muted);font-size:.97rem}
+
+.settings{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.setting{
+  font-family:"Baloo Da 2",sans-serif;font-weight:700;font-size:1.02rem;
+  border:2.5px solid var(--line);border-radius:14px;padding:7px 18px;background:var(--paper);
+}
+.setting:nth-child(odd){transform:rotate(-1deg)}
+.setting:nth-child(even){transform:rotate(1deg)}
+
+/* steps */
+.steps{display:grid;gap:16px}
+.steps>*{min-width:0}
+.step-card{
+  display:flex;gap:18px;min-width:0;background:var(--paper);border:3px solid var(--line);
+  border-radius:18px;padding:20px;box-shadow:var(--card-shadow);
+}
+.step-card .n{
+  flex:none;width:52px;height:52px;border-radius:16px;background:var(--yellow);color:#4a3226;
+  border:3px solid #4a3226;display:grid;place-items:center;
+  font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:1.5rem;
+}
+.step-card h3{font-size:1.25rem;margin-bottom:4px}
+.step-card p{color:var(--muted)}
+.step-card p + p{margin-top:6px}
+.step-card .body{min-width:0;flex:1}
+@media (max-width:560px){.step-card{flex-direction:column;gap:12px}}
+
+.code{
+  margin-top:12px;background:var(--code-bg);color:var(--code-ink);border-radius:12px;
+  padding:13px 16px;font-family:"JetBrains Mono",monospace;font-size:.88rem;line-height:1.7;
+  overflow-x:auto;white-space:pre;max-width:100%;
+}
+.step-card p,.voice p,.key-note{overflow-wrap:break-word}
+.copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.copy-btn{
+  font-family:"Hind Siliguri",sans-serif;font-weight:700;font-size:.95rem;cursor:pointer;
+  background:var(--paper);color:var(--ink);border:2.5px solid var(--line);border-radius:12px;
+  padding:8px 18px;min-height:42px;transition:background .12s;
+}
+.copy-btn:hover{background:var(--yellow);color:#4a3226}
+.prompt-box{
+  margin-top:12px;background:var(--sky);border:2.5px dashed var(--line);border-radius:12px;
+  padding:12px 16px;font-weight:600;
+}
+.master-prompt{
+  background:var(--paper);border:3px solid var(--line);border-radius:18px;
+  padding:22px;box-shadow:var(--card-shadow);
+}
+.master-prompt-text{
+  background:var(--sky);border:2.5px dashed var(--line);border-radius:12px;
+  padding:16px 18px;white-space:pre-line;font-weight:500;line-height:1.75;
+  overflow-wrap:break-word;
+}
+.master-copy-btn{
+  width:100%;cursor:pointer;font-family:"Baloo Da 2",sans-serif;font-weight:800;
+  font-size:1.15rem;background:var(--yellow);color:#4a3226;
+  border:3px solid #4a3226;border-radius:14px;padding:14px 18px;min-height:56px;
+  box-shadow:4px 4px 0 #4a3226;transition:transform .12s,box-shadow .12s;margin-top:16px;
+}
+.master-copy-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #4a3226}
+.master-copy-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #4a3226}
+
+/* voice */
+.voice-list{display:grid;gap:12px}
+.voice{
+  display:flex;gap:16px;align-items:flex-start;background:var(--paper);
+  border:3px solid var(--line);border-radius:16px;padding:16px 18px;
+}
+.voice .letter{
+  flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:1.25rem;color:#fff;border:2.5px solid var(--line);
+}
+.voice h3{font-size:1.1rem}
+.voice p{color:var(--muted);font-size:.97rem}
+.free-tag{background:var(--teal);color:#fff;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:999px;vertical-align:2px;margin-left:6px;white-space:nowrap}
+.key-note{
+  margin-top:16px;background:var(--paper);border:3px solid var(--coral);border-radius:16px;padding:16px 18px;font-weight:600;
+}
+.key-note code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--sky);padding:1px 7px;border-radius:6px}
+
+/* poster */
+.poster-box{background:var(--paper);border:3px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+.poster-box canvas{width:100%;height:auto;display:block;border-radius:12px;border:2.5px solid var(--line)}
+.poster-btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.poster-btn{
+  flex:1;min-width:200px;cursor:pointer;font-family:"Baloo Da 2",sans-serif;font-weight:800;
+  font-size:1.05rem;padding:13px 18px;border-radius:14px;border:3px solid #4a3226;min-height:54px;
+  background:var(--teal);color:#fff;box-shadow:4px 4px 0 #4a3226;transition:transform .12s,box-shadow .12s;
+}
+.poster-btn.alt{background:var(--coral)}
+.poster-btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #4a3226}
+.poster-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #4a3226}
+.caption-text{
+  margin-top:16px;background:var(--sky);border:2.5px dashed var(--line);border-radius:12px;
+  padding:14px 16px;white-space:pre-line;font-size:.98rem;
+}
+
+.final-cta{
+  margin-top:60px;text-align:center;background:var(--yellow);color:#4a3226;
+  border:3px solid #4a3226;border-radius:24px;box-shadow:7px 7px 0 #4a3226;padding:36px 22px;
+}
+.final-cta h2{font-size:clamp(1.6rem,5.5vw,2.3rem);font-weight:800}
+.final-cta p{font-weight:600;max-width:520px;margin:8px auto 20px}
+.final-cta .dl-btn{background:#4a3226;color:var(--yellow);max-width:480px;margin:0 auto;box-shadow:6px 6px 0 rgba(74,50,38,.35)}
+.final-cta .dl-note{color:#4a3f14}
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:.95rem;font-weight:500}
+footer .muse-line{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;color:var(--ink)}
+footer svg{width:30px;height:30px;display:block}
+
+/* video showcase */
+.showcase{margin-top:52px;text-align:center}
+.showcase .sec-head{justify-content:center;text-align:left}
+.showcase .sec-head .num{background:var(--teal);font-size:1.05rem}
+.skit-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px 18px;
+  margin-top:10px;text-align:center;
+}
+@media (max-width:720px){.skit-grid{grid-template-columns:repeat(2,1fr);gap:16px 12px}}
+.skit{min-width:0}
+.phone-frame{
+  background:#241a14;
+  border:3px solid var(--line);border-radius:24px;box-shadow:var(--card-shadow);
+  padding:8px;
+}
+.phone-frame video{
+  display:block;width:100%;aspect-ratio:9/16;object-fit:cover;
+  border-radius:17px;background:#000;
+}
+.skit figcaption{margin-top:10px}
+.skit figcaption h3{font-size:1.08rem;line-height:1.3}
+.skit figcaption p{color:var(--muted);font-size:.88rem;font-weight:600}
+.showcase-caption{margin:18px auto 0;max-width:560px;font-weight:600}
+.showcase-caption .warn{color:var(--coral);font-weight:700}
+.showcase-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+
+/* muse setup flow extras */
+.jump-row{margin-top:10px}
+.jump-link{font-weight:700;color:var(--teal);text-underline-offset:3px}
+.mini-dl{
+  display:inline-block;margin-top:12px;background:var(--yellow);color:#4a3226;text-decoration:none;
+  font-family:"Baloo Da 2",sans-serif;font-weight:800;font-size:1.02rem;
+  padding:10px 20px;border:2.5px solid #4a3226;border-radius:12px;box-shadow:3px 3px 0 #4a3226;
+  transition:transform .12s,box-shadow .12s;
+}
+.mini-dl:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #4a3226}
+.steps .master-prompt{margin:2px 0}
+.alt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.alt-card{background:var(--paper);border:2.5px solid var(--line);border-radius:16px;padding:16px 18px;min-width:0}
+.alt-card h3{font-size:1.08rem;margin-bottom:4px}
+.alt-card p{color:var(--muted);font-size:.95rem;overflow-wrap:break-word}
+.alt-card p + p{margin-top:6px}
+.alt-card .code{font-size:.8rem}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-24deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.bob{animation:bob 1.6s ease-in-out infinite}
+.bob2{animation:bob 1.6s ease-in-out .35s infinite}
+.arm-wave{animation:wave 1s ease-in-out infinite;transform-origin:0 0}
+.shaky{animation:shake .45s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){
+  .bob,.bob2,.arm-wave,.shaky{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <span class="badge">🤖 Muse স্কিল · ফ্রি ডাউনলোড</span>
+    <h1>Stickman <span class="hl">Skit</span> Studio</h1>
+    <p class="tag">এটা একটা <mark>Muse স্কিল</mark> — zip আর master prompt-টা আপনার Muse-কে দিন, বাকিটা সে-ই করবে!</p>
+    <p class="sub">Muse নিজে স্কিলটা ইনস্টল করবে, টেস্ট রেন্ডার করে যাচাই করবে, তারপর টপিক আর ভয়েস জিজ্ঞেস করে <strong>১০–১৫ সেকেন্ডের</strong> stickman comedy video বানিয়ে দেবে। Script, animation, captions, voice, SFX — <strong>১০০% কোডে</strong>, editor লাগবে না!</p>
+
+    <div class="stage">
+      <div class="muse-chip">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Muse mascot">
+          <circle cx="50" cy="52" r="40" fill="#fff3df" stroke="#4a3226" stroke-width="5"/>
+          <path d="M50 12 q4 -10 14 -10" fill="none" stroke="#4a3226" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="66" cy="4" r="5" fill="#c94a30" stroke="#4a3226" stroke-width="3.5"/>
+          <circle cx="36" cy="46" r="5.5" fill="#4a3226"/>
+          <circle cx="64" cy="46" r="5.5" fill="#4a3226"/>
+          <path d="M34 62 q16 14 32 0" fill="none" stroke="#4a3226" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="24" cy="58" r="6" fill="#f6a58f"/>
+          <circle cx="76" cy="58" r="6" fill="#f6a58f"/>
+        </svg>
+        Muse
+      </div>
+      <svg class="scene" viewBox="0 0 720 300" role="img" aria-label="দুজন stickman চরিত্র মজা করছে">
+        <line x1="20" y1="268" x2="700" y2="268" stroke="#4a3226" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+        <g stroke="#e8a33d" stroke-width="6" stroke-linecap="round">
+          <circle cx="84" cy="62" r="26" fill="#f6c453" stroke="#4a3226" stroke-width="4"/>
+          <line x1="84" y1="18" x2="84" y2="6"/><line x1="84" y1="106" x2="84" y2="118"/>
+          <line x1="40" y1="62" x2="28" y2="62"/><line x1="128" y1="62" x2="140" y2="62"/>
+          <line x1="53" y1="31" x2="45" y2="23"/><line x1="115" y1="31" x2="123" y2="23"/>
+        </g>
+        <g fill="#fffaf0" stroke="#4a3226" stroke-width="4">
+          <ellipse cx="560" cy="58" rx="52" ry="24"/>
+          <ellipse cx="600" cy="44" rx="36" ry="22"/>
+        </g>
+        <g class="bob" stroke="#4a3226" stroke-width="9" stroke-linecap="round" fill="none">
+          <circle cx="250" cy="92" r="40" fill="#fffaf0" stroke-width="6"/>
+          <path d="M232 88 q6 -8 12 0 M258 88 q6 -8 12 0" stroke-width="5"/>
+          <path d="M228 108 q22 20 44 0" stroke-width="5"/>
+          <line x1="250" y1="132" x2="250" y2="205" stroke="#55703f" stroke-width="13"/>
+          <line x1="250" y1="148" x2="196" y2="118"/>
+          <g transform="translate(250,148)"><g class="arm-wave"><line x1="0" y1="0" x2="52" y2="-34"/></g></g>
+          <line x1="250" y1="205" x2="216" y2="264"/>
+          <line x1="250" y1="205" x2="288" y2="264"/>
+        </g>
+        <g>
+          <path d="M330 60 h150 a16 16 0 0 1 16 16 v44 a16 16 0 0 1 -16 16 h-96 l-26 26 v-26 h-28 a16 16 0 0 1 -16 -16 v-44 a16 16 0 0 1 16 -16z" fill="#fffaf0" stroke="#4a3226" stroke-width="4"/>
+          <text x="405" y="112" text-anchor="middle" font-family="'Baloo Da 2',sans-serif" font-weight="800" font-size="34" fill="#4a3226">হা হা হা!</text>
+        </g>
+        <g class="bob2" stroke="#4a3226" stroke-width="9" stroke-linecap="round" fill="none">
+          <circle cx="520" cy="100" r="38" fill="#fffaf0" stroke-width="6"/>
+          <circle cx="506" cy="94" r="4.5" fill="#4a3226" stroke="none"/>
+          <circle cx="534" cy="94" r="4.5" fill="#4a3226" stroke="none"/>
+          <ellipse cx="520" cy="116" rx="9" ry="12" fill="#4a3226" stroke="none"/>
+          <line x1="520" y1="138" x2="520" y2="208" stroke="#c94a30" stroke-width="13"/>
+          <line x1="520" y1="152" x2="468" y2="112"/>
+          <line x1="520" y1="152" x2="572" y2="112"/>
+          <line x1="520" y1="208" x2="490" y2="264"/>
+          <line x1="520" y1="208" x2="552" y2="264"/>
+        </g>
+        <text class="shaky" x="596" y="92" font-family="'Baloo Da 2',sans-serif" font-weight="800" font-size="52" fill="#c94a30">?!</text>
+        <g fill="#7fb3c8">
+          <path d="M468 78 q7 12 0 18 q-7 -6 0 -18"/>
+          <path d="M572 70 q7 12 0 18 q-7 -6 0 -18"/>
+        </g>
+      </svg>
+      <span class="caption-bar">ভাই, WiFi-এর পাসওয়ার্ডটা <b>কী ছিল?</b> 😆</span>
+    </div>
+
+    <div class="dl-zone">
+      <a class="dl-btn" href="https://github.com/mahmudulbisd/stickman-skit-studio/archive/refs/heads/main.zip" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+        স্কিল ডাউনলোড করুন (.zip)
+      </a>
+      <p class="dl-note"><span class="warn">⏰ তাড়াতাড়ি করুন</span> — এই ডাউনলোড লিংকটি <strong>১৮ ডিসেম্বর ২০২৬</strong> পর্যন্ত কাজ করবে।</p>
+      <p class="jump-row"><a class="jump-link" href="#showcase">▶ তৈরি ভিডিও দেখুন</a> &nbsp;·&nbsp; <a class="jump-link" href="#setup">↓ সেটআপের ৫ ধাপ আর master prompt</a></p>
+    </div>
+
+    <div class="specs">
+      <span class="spec">🤖 <b>Muse</b>-এ চলে</span>
+      <span class="spec">📱 <b>1080×1920</b> vertical</span>
+      <span class="spec">⏱️ <b>10–15</b> সেকেন্ড</span>
+      <span class="spec">🎞️ <b>30 fps</b> MP4</span>
+      <span class="spec">💻 <b>100%</b> কোডে তৈরি</span>
+      <span class="spec">🚫 Editor লাগবে না</span>
+    </div>
+  </header>
+
+  <!-- ================= VIDEO SHOWCASE ================= -->
+  <section class="showcase" id="showcase">
+    <div class="sec-head">
+      <span class="num" aria-hidden="true">▶</span>
+      <div>
+        <h2>আমাদের তৈরি ৬টা ভিডিও দেখো</h2>
+        <p>এই স্কিল দিয়ে Muse-এ বানানো মেসের গল্প সিরিজের ৬টা স্কিট — যেকোনোটায় ট্যাপ করে প্লে করুন।</p>
+      </div>
+    </div>
+    <div class="skit-grid">
+      <figure class="skit">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/posters/dim-bhajir-hisab.jpg" src="assets/videos/dim-bhajir-hisab.mp4" aria-label="ডিম ভাজির হিসাব — stickman স্কিট ভিডিও"></video>
+        </div>
+        <figcaption><h3>🍳 ডিম ভাজির হিসাব</h3><p>⏱️ ১১ সেকেন্ড · মেসের গল্প</p></figcaption>
+      </figure>
+      <figure class="skit">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/posters/bhorer-alarm.jpg" src="assets/videos/bhorer-alarm.mp4" aria-label="ভোরের অ্যালার্ম — stickman স্কিট ভিডিও"></video>
+        </div>
+        <figcaption><h3>⏰ ভোরের অ্যালার্ম</h3><p>⏱️ ১৪ সেকেন্ড · মেসের গল্প</p></figcaption>
+      </figure>
+      <figure class="skit">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/posters/bathroom-line.jpg" src="assets/videos/bathroom-line.mp4" aria-label="বাথরুমের লাইন — stickman স্কিট ভিডিও"></video>
+        </div>
+        <figcaption><h3>🚿 বাথরুমের লাইন</h3><p>⏱️ ১৪ সেকেন্ড · মেসের গল্প</p></figcaption>
+      </figure>
+      <figure class="skit">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/posters/tuition-beton.jpg" src="assets/videos/tuition-beton.mp4" aria-label="টিউশনির বেতন — stickman স্কিট ভিডিও"></video>
+        </div>
+        <figcaption><h3>💸 টিউশনির বেতন</h3><p>⏱️ ১৪ সেকেন্ড · মেসের গল্প</p></figcaption>
+      </figure>
+      <figure class="skit">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/posters/mayer-phone.jpg" src="assets/videos/mayer-phone.mp4" aria-label="মায়ের ফোন — stickman স্কিট ভিডিও"></video>
+        </div>
+        <figcaption><h3>📞 মায়ের ফোন</h3><p>⏱️ ১৪ সেকেন্ড · মেসের গল্প</p></figcaption>
+      </figure>
+      <figure class="skit">
+        <div class="phone-frame">
+          <video controls playsinline preload="metadata" poster="assets/posters/wifi-password.jpg" src="assets/videos/wifi-password.mp4" aria-label="ওয়াইফাই পাসওয়ার্ড — stickman স্কিট ভিডিও"></video>
+        </div>
+        <figcaption><h3>📶 ওয়াইফাই পাসওয়ার্ড</h3><p>⏱️ ১৪ সেকেন্ড · মেসের গল্প</p></figcaption>
+      </figure>
+    </div>
+    <p class="showcase-caption">🎬 সবগুলোই এই স্কিল দিয়ে <strong>Muse</strong>-এ তৈরি — script, animation, captions, voice আর sound effects, <strong>১০০% কোডে</strong>।</p>
+    <div class="showcase-tags">
+      <span class="spec">🎞️ <b>৬টা</b> স্কিট</span>
+      <span class="spec">📱 <b>9:16</b> vertical</span>
+      <span class="spec">⏱️ <b>১১–১৪</b> সেকেন্ড</span>
+      <span class="spec">💬 Captions + 🔊 SFX</span>
+      <span class="spec">🤖 <b>Muse</b>-এ তৈরি</span>
+    </div>
+  </section>
+
+  <!-- ================= MUSE SETUP FLOW ================= -->
+  <section id="setup">
+    <div class="sec-head">
+      <span class="num">১</span>
+      <div>
+        <h2>Muse-এ সেটআপ — মাত্র ৫ ধাপ</h2>
+        <p>কোনো ইনস্টলেশনের ঝামেলা নেই। zip আর master prompt-টা Muse-কে দিলেই সে নিজে সব রেডি করে ফেলবে।</p>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <span class="n">১</span>
+        <div class="body">
+          <h3>zip ফাইলটা ডাউনলোড করুন</h3>
+          <p>উপরের হলুদ বাটন থেকে <strong>stickman-skit-studio.zip</strong> ডাউনলোড করুন। এর ভেতরে আছে video engine, গাইড আর ৩টা তৈরি উদাহরণ স্কিট। <span class="warn" style="color:var(--coral);font-weight:700">লিংকটি ১৮ ডিসেম্বর ২০২৬ পর্যন্ত কাজ করবে।</span></p>
+          <a class="mini-dl" href="https://github.com/mahmudulbisd/stickman-skit-studio/archive/refs/heads/main.zip" download>⬇️ stickman-skit-studio.zip ডাউনলোড</a>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <span class="n">২</span>
+        <div class="body">
+          <h3>Master prompt-টা কপি করুন</h3>
+          <p>নিচের বক্স থেকে এক ক্লিকে প্রম্পটটা কপি করুন। এই প্রম্পটেই Muse-কে বলা আছে — zip আনজিপ করে গাইড পড়তে, উদাহরণ স্কিট রেন্ডার করে সিস্টেম যাচাই করতে, তারপর আপনাকে প্রশ্ন করতে।</p>
+        </div>
+      </div>
+
+      <div class="master-prompt">
+        <div class="master-prompt-text" id="master-prompt">তুমি আমার Stickman Skit Studio প্রডিউসার। আমি একটা skill zip দিচ্ছি (বা এই পেজ থেকে ডাউনলোড করে নাও)। প্রথমে zip-টা আনজিপ করে SKILL.md আর reference/ ফোল্ডারের দুটো ফাইল (script-formula.md, skit-format.md) পড়ে নাও, তারপর engine/render.py দিয়ে একটা উদাহরণ স্কিট রেন্ডার করে যাচাই করো সিস্টেম ঠিক আছে কিনা।
+
+তারপর আমাকে জিজ্ঞেস করো:
+১. টপিক/জোক কী, নাকি তুমি ৩টা আইডিয়া দেবে? সেটিং: jail / office / home / park / plain?
+২. ভয়েস: ফ্রি ভয়েস (তোমার নিজের ভয়েস/OpenRadio/Google AI Studio), নাকি ভয়েস ছাড়া শুধু ক্যাপশন+SFX?
+৩. ওয়াটারমার্কে কোন @handle যাবে?
+৪. ভাষা: ইংরেজি নাকি বাংলা?
+
+আমার উত্তর পেলে স্ক্রিপ্টটা টেবিল আকারে দেখাও (কে | লাইন | মুখের ভাব | শট), আমি ওকে দিলে ১০–১৫ সেকেন্ডের 1080×1920 ভিডিও রেন্ডার করে দাও। শেষে ভিডিওর সঙ্গে একটা ক্যাপশন, ৩–৫টা হ্যাশট্যাগ আর Part 2-এর আইডিয়া দিও।</div>
+        <button class="master-copy-btn" data-copy="master-prompt">📋 প্রম্পট কপি করো</button>
+      </div>
+
+      <div class="step-card">
+        <span class="n">৩</span>
+        <div class="body">
+          <h3>Muse চ্যাটে paste করুন + zip attach করুন</h3>
+          <p>আপনার <strong>Muse</strong> চ্যাট খুলুন, ডাউনলোড করা <strong>zip ফাইলটা attach</strong> করুন, কপি করা প্রম্পটটা <strong>paste</strong> করে পাঠিয়ে দিন। Muse নিজে zip আনজিপ করবে, <span class="mono">SKILL.md</span> আর reference গাইড পড়বে, তারপর একটা উদাহরণ স্কিট রেন্ডার করে যাচাই করবে সব ঠিকঠাক চলছে কিনা।</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <span class="n">৪</span>
+        <div class="body">
+          <h3>Muse-এর প্রশ্নের উত্তর দিন</h3>
+          <p>সেটআপ শেষ হলে Muse নিজেই ৪টা জিনিস জিজ্ঞেস করবে:</p>
+          <p><strong>১. টপিক/জোক ও সেটিং</strong> — নিজের আইডিয়া দিন, অথবা Muse-কে ৩টা আইডিয়া সাজেস্ট করতে বলুন (সেটিং: jail / office / home / park / plain)।<br>
+          <strong>২. ভয়েস</strong> — ফ্রি রুটই যথেষ্ট (Muse-এর নিজের ভয়েস / OpenRadio / Google AI Studio), চাইলে ভয়েস ছাড়াও হবে।<br>
+          <strong>৩. @handle</strong> — ওয়াটারমার্ক আর end card-এর জন্য (ঐচ্ছিক)।<br>
+          <strong>৪. ভাষা</strong> — বাংলা নাকি ইংরেজি।</p>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <span class="n">৫</span>
+        <div class="body">
+          <h3>স্ক্রিপ্ট approve করুন — ভিডিও পেয়ে যান 🎉</h3>
+          <p>Muse স্ক্রিপ্টটা টেবিল আকারে দেখাবে (কে | লাইন | মুখের ভাব | শট)। বদলাতে চাইলে বলুন, ওকে দিলেই সে <strong>১০–১৫ সেকেন্ডের 1080×1920 ভিডিও</strong> রেন্ডার করে দেবে — সঙ্গে তৈরি ক্যাপশন, ৩–৫টা হ্যাশট্যাগ আর Part 2-এর আইডিয়া।</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHAT IT MAKES ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="num">২</span>
+      <div>
+        <h2>এই স্কিল কী বানায়?</h2>
+        <p>TikTok, Reels আর Shorts-এর জন্য faceless comedy ভিডিও — ক্যামেরার সামনে আসতে হবে না।</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">✍️</div><h3>জোক স্ক্রিপ্ট</h3><p>২–৩টা চরিত্র, ৪–৬টা ছোট লাইন, প্রথম লাইনেই হুক আর শেষ লাইনে পাঞ্চলাইন।</p></div>
+      <div class="card"><div class="ico">🧍</div><h3>Animated Stickmen</h3><p>হাসি, অবাক, রাগ, কান্না — expressive মুখ, পোশাক আর পোজসহ চরিত্র, সব কোডে আঁকা।</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Bold Captions</h3><p>শব্দে-শব্দে বড় ক্যাপশন, keyword হলুদ হাইলাইট — ভাইরাল শর্টসের স্টাইলে।</p></div>
+      <div class="card"><div class="ico">🎥</div><h3>Camera Cuts</h3><p>Wide, medium আর close-up শট, slow push-in, পাঞ্চলাইনে shake আর flash।</p></div>
+      <div class="card"><div class="ico">🎙️</div><h3>Voice-over</h3><p>Muse-এর ফ্রি ভয়েস রুট (native voice / OpenRadio / Google AI Studio), নিজের রেকর্ডিং — অথবা ভয়েস ছাড়াই।</p></div>
+      <div class="card"><div class="ico">🔊</div><h3>Sound Effects</h3><p>Drum, pop, boing — সব SFX গণিত দিয়ে তৈরি, তাই copyright-এর কোনো ঝামেলা নেই।</p></div>
+    </div>
+
+    <h3 class="sub-head">🎭 স্ক্রিপ্টের ৪টা বিট (formula)</h3>
+    <div class="beats">
+      <div class="beat"><span class="step">HOOK</span><h3>ঝগড়া দিয়ে শুরু</h3><p>প্রথম ২ সেকেন্ডেই conflict — দর্শক আটকে যাবে।</p></div>
+      <div class="beat"><span class="step">TWIST</span><h3>অপ্রত্যাশিত উত্তর</h3><p>দ্বিতীয় চরিত্র এমন উত্তর দেবে, যা কেউ ভাবেনি।</p></div>
+      <div class="beat"><span class="step">PUSH</span><h3>আরো অদ্ভুত</h3><p>পাল্টা যুক্তি, তারপর আরো এক ধাপ absurd।</p></div>
+      <div class="beat"><span class="step">FLIP</span><h3>পাঞ্চলাইন</h3><p>সিরিয়াস চরিত্রটাই শেষে জোকের দলে যোগ দেয়!</p></div>
+    </div>
+
+    <h3 class="sub-head tight">🏠 সেটিং বেছে নিন</h3>
+    <div class="settings">
+      <span class="setting">🔒 Jail</span>
+      <span class="setting">🏢 Office</span>
+      <span class="setting">🏠 Home</span>
+      <span class="setting">🌳 Park</span>
+      <span class="setting">⬜ Plain</span>
+    </div>
+  </section>
+
+  <!-- ================= VOICE ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="num">৩</span>
+      <div>
+        <h2>ভয়েস অপশন</h2>
+        <p>Muse-এ ফ্রি রুটটাই আগে — শুরু করার আগে Muse জিজ্ঞেস করে নেবে কোনটা চান।</p>
+      </div>
+    </div>
+    <div class="voice-list">
+      <div class="voice"><span class="letter" style="background:var(--teal)">A</span><div><h3>ফ্রি রুট — Muse-এর নিজের ভয়েস<span class="free-tag">সম্পূর্ণ ফ্রি</span></h3><p>Muse-এর native voice, <strong>OpenRadio</strong> অথবা <strong>Google AI Studio</strong> — কোনো API key লাগবে না, কোনো খরচ নেই। কোনটা ব্যবহার হবে Muse নিজেই ঠিক করে নেবে, আপনি শুধু বললেই হবে।</p></div></div>
+      <div class="voice"><span class="letter" style="background:#c47b2a">B</span><div><h3>নিজের রেকর্ডিং</h3><p>ফোনে নিজের গলায় প্রতিটা লাইন রেকর্ড করে Muse-কে দিন — <span class="mono">voices/line01.mp3</span>, <span class="mono">line02.mp3</span> এভাবে।</p></div></div>
+      <div class="voice"><span class="letter" style="background:#6f5542">C</span><div><h3>No Voice</h3><p>শুধু bold captions আর sound effects — নীরব স্ক্রলেও জোকটা বোঝা যাবে।</p></div></div>
+      <div class="voice"><span class="letter" style="background:var(--coral)">D</span><div><h3>ElevenLabs</h3><p>সবচেয়ে natural আর emotional গলা, তবে ElevenLabs API key লাগবে (free plan-এও চলে — একটা স্কিটে মাত্র ~১২০–১৫০ character)।</p></div></div>
+      <div class="voice"><span class="letter" style="background:#a15c6b">E</span><div><h3>OpenRouter</h3><p>OpenRouter key দিয়ে ElevenLabs-এর গলা ব্যবহার — বিল যাবে OpenRouter অ্যাকাউন্ট থেকে।</p></div></div>
+    </div>
+    <div class="key-note">🔐 <strong>নিরাপত্তা:</strong> পেইড অপশন (D/E) নিলে API key সবসময় environment variable-এ রাখুন (<code>ELEVENLABS_API_KEY</code> / <code>OPENROUTER_API_KEY</code>)। কখনো ফাইলের ভেতরে লিখবেন না, কারো সাথে শেয়ারও করবেন না।</div>
+  </section>
+
+  <!-- ================= FACEBOOK POSTER ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="num">৪</span>
+      <div>
+        <h2>ফেসবুক পোস্টের ছবি</h2>
+        <p>শেয়ার করার জন্য তৈরি পোস্টার — পছন্দমতো সাইজে ডাউনলোড করে সরাসরি পোস্ট করুন।</p>
+      </div>
+    </div>
+    <div class="poster-box">
+      <canvas id="poster" width="1200" height="630" aria-label="Facebook পোস্টার প্রিভিউ"></canvas>
+      <div class="poster-btns">
+        <button class="poster-btn" id="dl-wide">⬇️ পোস্টার ডাউনলোড (1200×630)</button>
+        <button class="poster-btn alt" id="dl-square">⬇️ স্কয়ার ডাউনলোড (1080×1080)</button>
+      </div>
+      <div class="caption-text" id="fb-caption">🎬 Stickman Skit Studio — ফ্রি স্কিল!
+
+একটা মজার আইডিয়া থেকে ১০–১৫ সেকেন্ডের vertical stickman comedy video, ১০০% কোডে তৈরি। Script, animation, captions, voice, sound effects — সব একসাথে। Video editor লাগবে না!
+
+Muse চ্যাটে zip attach করে master prompt paste করলেই সেটআপ শেষ — Muse নিজেই ভিডিও বানিয়ে দেবে। ডাউনলোড লিংক কমেন্টে 👇
+
+#StickmanComedy #FacelessChannel #Reels #Shorts #AITools #MuseAI #Bangladesh</div>
+      <div class="copy-row"><button class="copy-btn" data-copy="fb-caption">📋 পোস্টের ক্যাপশন কপি করুন</button></div>
+    </div>
+  </section>
+
+  <!-- ================= OTHER WAYS ================= -->
+  <section>
+    <div class="sec-head">
+      <span class="num">৫</span>
+      <div>
+        <h2>অন্য উপায়ে ব্যবহার</h2>
+        <p>Muse ছাড়াও চালানো যায় — তবে Muse-এই সবচেয়ে সহজ, কারণ সেটআপটা সে নিজেই করে ফেলে।</p>
+      </div>
+    </div>
+    <div class="alt-grid">
+      <div class="alt-card">
+        <h3>Claude-এ</h3>
+        <p>Claude → <strong>Settings → Capabilities → Skills</strong>-এ zip আপলোড করে লিখুন: <em>“Make a stickman comedy skit about …”</em></p>
+        <p><strong>Claude Code / Cowork:</strong> zip-টা project-এ অথবা <span class="mono">~/.claude/skills/</span> ফোল্ডারে unzip করে একইভাবে বলুন।</p>
+      </div>
+      <div class="alt-card">
+        <h3>ChatGPT-তে</h3>
+        <p>নতুন চ্যাটে zip attach করে স্কিট বানাতে বলুন।</p>
+        <p>⚠️ ChatGPT-র code sandbox-এ সাধারণত internet থাকে না — সেখানে <strong>“No voice”</strong> অথবা <strong>নিজের রেকর্ডিং</strong> দিয়ে রেন্ডার হবে।</p>
+      </div>
+      <div class="alt-card">
+        <h3>নিজের কম্পিউটারে 💻</h3>
+        <p><strong>Python 3.9+</strong> আর <strong>ffmpeg</strong> থাকলে zip unzip করে terminal-এ চালান:</p>
+        <div class="code" id="cmd-local">pip install pillow numpy edge-tts
+python3 engine/render.py examples/tunnel-wifi.json</div>
+        <div class="copy-row"><button class="copy-btn" data-copy="cmd-local">📋 কমান্ড কপি করুন</button></div>
+        <p style="margin-top:8px">তৈরি ভিডিও পাবেন <span class="mono">out/tunnel-wifi.mp4</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <div class="final-cta">
+    <h2>তৈরি তো? প্রথম স্কিটটা বানিয়ে ফেলুন! 🚀</h2>
+    <p>zip ডাউনলোড করুন, master prompt কপি করুন, দুটোই আপনার Muse-কে দিন — ইনস্টল, টেস্ট, প্রশ্ন আর ভিডিও, সব সে-ই সামলাবে।</p>
+    <a class="dl-btn" href="https://github.com/mahmudulbisd/stickman-skit-studio/archive/refs/heads/main.zip" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+      Stickman Skit Studio ডাউনলোড
+    </a>
+    <p class="dl-note">⏰ ডাউনলোড লিংকটি ১৮ ডিসেম্বর ২০২৬ পর্যন্ত কাজ করবে</p>
+  </div>
+
+  <footer>
+    <p class="muse-line">
+      <svg viewBox="0 0 100 100" role="img" aria-label="Muse mascot">
+        <circle cx="50" cy="52" r="40" fill="#fff3df" stroke="#4a3226" stroke-width="5"/>
+        <path d="M50 12 q4 -10 14 -10" fill="none" stroke="#4a3226" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="66" cy="4" r="5" fill="#c94a30" stroke="#4a3226" stroke-width="3.5"/>
+        <circle cx="36" cy="46" r="5.5" fill="#4a3226"/>
+        <circle cx="64" cy="46" r="5.5" fill="#4a3226"/>
+        <path d="M34 62 q16 14 32 0" fill="none" stroke="#4a3226" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="24" cy="58" r="6" fill="#f6a58f"/>
+        <circle cx="76" cy="58" r="6" fill="#f6a58f"/>
+      </svg>
+      Made with Muse
+    </p>
+    <p style="margin-top:6px">Stickman Skit Studio · অরিজিনাল জোক ব্যবহার করুন — আসল মানুষ, ব্র্যান্ড বা কপিরাইট চরিত্র নয়।</p>
+  </footer>
+</div>
+
+<script>
+// ---------- video showcase: one at a time ----------
+var skitVideos = document.querySelectorAll('.skit-grid video');
+skitVideos.forEach(function(v){
+  v.addEventListener('play', function(){
+    skitVideos.forEach(function(other){
+      if(other !== v && !other.paused) other.pause();
+    });
+  });
+});
+
+// ---------- copy buttons ----------
+document.querySelectorAll('[data-copy]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    if(!el) return;
+    var text = el.innerText.trim();
+    function done(){
+      var old = btn.textContent;
+      btn.textContent = '✅ কপি হয়েছে!';
+      setTimeout(function(){ btn.textContent = old; }, 1800);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else { fallback(); }
+  });
+});
+
+// ---------- facebook poster (canvas) ----------
+var INK = '#4a3226', YELLOW = '#f6c453', CORAL = '#c94a30', TEAL = '#55703f', SKY = '#f8e7cf';
+
+function rr(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function line(ctx,x1,y1,x2,y2,w,color){
+  ctx.strokeStyle = color || INK; ctx.lineWidth = w; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+}
+function drawMuse(ctx,cx,cy,r){
+  ctx.strokeStyle = INK; ctx.lineWidth = r*0.11; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(cx, cy-r*0.92);
+  ctx.quadraticCurveTo(cx+r*0.08, cy-r*1.18, cx+r*0.34, cy-r*1.2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx+r*0.4, cy-r*1.2, r*0.14, 0, Math.PI*2);
+  ctx.fillStyle = CORAL; ctx.fill(); ctx.lineWidth = r*0.08; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+  ctx.fillStyle = '#fff3df'; ctx.fill(); ctx.lineWidth = r*0.11; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.fillStyle = '#f6a58f';
+  ctx.beginPath(); ctx.arc(cx-r*0.62, cy+r*0.22, r*0.17, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+r*0.62, cy+r*0.22, r*0.17, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = INK;
+  ctx.beginPath(); ctx.arc(cx-r*0.34, cy-r*0.12, r*0.13, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx+r*0.34, cy-r*0.12, r*0.13, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = INK; ctx.lineWidth = r*0.11;
+  ctx.beginPath(); ctx.arc(cx, cy+r*0.08, r*0.42, Math.PI*0.18, Math.PI*0.82); ctx.stroke();
+}
+function drawStickman(ctx,cx,groundY,s,shirt,face){
+  var headR = 46*s, headY = groundY - 196*s, neckY = headY + headR, hipY = groundY - 66*s;
+  line(ctx,cx,hipY,cx-36*s,groundY,11*s);
+  line(ctx,cx,hipY,cx+40*s,groundY,11*s);
+  line(ctx,cx,neckY-4*s,cx,hipY,17*s,shirt);
+  if(face==='laugh'){
+    line(ctx,cx,neckY+18*s,cx-62*s,neckY-14*s,11*s);
+    line(ctx,cx,neckY+18*s,cx+60*s,neckY-38*s,11*s);
+  } else {
+    line(ctx,cx,neckY+18*s,cx-58*s,neckY-30*s,11*s);
+    line(ctx,cx,neckY+18*s,cx+58*s,neckY-30*s,11*s);
+  }
+  ctx.beginPath(); ctx.arc(cx,headY,headR,0,Math.PI*2);
+  ctx.fillStyle = '#fffaf0'; ctx.fill(); ctx.lineWidth = 7*s; ctx.strokeStyle = INK; ctx.stroke();
+  if(face==='laugh'){
+    ctx.lineWidth = 6*s; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx-17*s,headY-2*s,9*s,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx+17*s,headY-2*s,9*s,Math.PI*1.08,Math.PI*1.92); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,headY+8*s,22*s,Math.PI*0.12,Math.PI*0.88); ctx.stroke();
+  } else {
+    ctx.fillStyle = INK;
+    ctx.beginPath(); ctx.arc(cx-15*s,headY-8*s,5.5*s,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx+15*s,headY-8*s,5.5*s,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx,headY+18*s,10*s,14*s,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle = '#7fb3c8';
+    [[cx-headR-14*s,headY-16*s],[cx+headR+14*s,headY-26*s]].forEach(function(p){
+      ctx.beginPath();
+      ctx.moveTo(p[0],p[1]-14*s);
+      ctx.quadraticCurveTo(p[0]+9*s,p[1]+4*s,p[0],p[1]+10*s);
+      ctx.quadraticCurveTo(p[0]-9*s,p[1]+4*s,p[0],p[1]-14*s);
+      ctx.fill();
+    });
+  }
+}
+function drawPoster(canvas, W, H){
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d');
+  var square = H > W * 0.7;
+  ctx.fillStyle = YELLOW; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = 'rgba(74,50,38,0.12)';
+  for(var x=26;x<W;x+=44) for(var y=26;y<H;y+=44){
+    ctx.beginPath(); ctx.arc(x,y,3.4,0,Math.PI*2); ctx.fill();
+  }
+  var m = square ? 44 : 40;
+  ctx.fillStyle = INK; rr(ctx,m+10,m+12,W-2*m,H-2*m,34); ctx.fill();
+  ctx.fillStyle = '#fffaf0'; rr(ctx,m,m,W-2*m,H-2*m,34); ctx.fill();
+  ctx.lineWidth = 5; ctx.strokeStyle = INK; rr(ctx,m,m,W-2*m,H-2*m,34); ctx.stroke();
+
+  ctx.textAlign = 'center'; ctx.fillStyle = INK;
+  var cx = W/2;
+  var y = square ? 150 : 92;
+
+  ctx.font = '700 ' + (square?34:30) + 'px "Hind Siliguri", sans-serif';
+  var badge = '🎬 ফ্রি স্কিল · FREE DOWNLOAD';
+  var bw = ctx.measureText(badge).width + 56;
+  ctx.save(); ctx.translate(cx,y); ctx.rotate(-0.025);
+  ctx.fillStyle = INK; rr(ctx,-bw/2,-34,bw,58,29); ctx.fill();
+  ctx.fillStyle = YELLOW; ctx.textBaseline = 'middle';
+  ctx.fillText(badge,0,-3); ctx.restore();
+
+  ctx.fillStyle = INK; ctx.textBaseline = 'alphabetic';
+  ctx.font = '800 ' + (square?104:88) + 'px "Baloo Da 2", "Hind Siliguri", sans-serif';
+  y += square ? 138 : 100;
+  ctx.fillText('Stickman Skit Studio', cx, y);
+  var tw = ctx.measureText('Stickman Skit Studio').width;
+  ctx.fillStyle = CORAL; rr(ctx,cx-tw/2,y+16,tw,12,6); ctx.fill();
+
+  ctx.fillStyle = INK;
+  ctx.font = '600 ' + (square?40:34) + 'px "Hind Siliguri", sans-serif';
+  y += square ? 84 : 60;
+  ctx.fillText('একটা আইডিয়া → ১০–১৫ সেকেন্ডের comedy video, ১০০% কোডে!', cx, y);
+  ctx.font = '500 ' + (square?34:28) + 'px "Hind Siliguri", sans-serif';
+  ctx.fillStyle = '#6f5542';
+  y += square ? 56 : 42;
+  ctx.fillText('Script · Animation · Captions · Voice · Sound Effects — editor লাগবে না', cx, y);
+
+  var sceneY = y + (square?44:24);
+  var sceneH = square ? 380 : 150;
+  var sceneX = m + 44, sceneW = W - 2*m - 88;
+  ctx.fillStyle = SKY; rr(ctx,sceneX,sceneY,sceneW,sceneH,24); ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = INK; rr(ctx,sceneX,sceneY,sceneW,sceneH,24); ctx.stroke();
+  var ground = sceneY + sceneH - 26;
+  ctx.strokeStyle = INK; ctx.lineWidth = 5; ctx.lineCap = 'round';
+  ctx.setLineDash([2,16]);
+  ctx.beginPath(); ctx.moveTo(sceneX+26,ground+8); ctx.lineTo(sceneX+sceneW-26,ground+8); ctx.stroke();
+  ctx.setLineDash([]);
+  var s = square ? 1.3 : 0.52;
+  drawStickman(ctx, cx - sceneW*0.27, ground, s, TEAL, 'laugh');
+  drawStickman(ctx, cx + sceneW*0.27, ground, s, CORAL, 'shock');
+  ctx.fillStyle = CORAL;
+  ctx.font = '800 ' + (square?64:44) + 'px "Baloo Da 2", sans-serif';
+  ctx.fillText('?!', cx + sceneW*0.27 + 92*s, ground - 210*s);
+  var cap = 'ভাই, WiFi-এর পাসওয়ার্ডটা কী ছিল?';
+  ctx.font = '800 ' + (square?38:30) + 'px "Baloo Da 2", "Hind Siliguri", sans-serif';
+  var cw = ctx.measureText(cap).width + 52;
+  var capY = sceneY + sceneH/2 - (square?30:26);
+  ctx.save(); ctx.translate(cx,capY); ctx.rotate(-0.012);
+  ctx.fillStyle = '#3b2a20'; rr(ctx,-cw/2,-(square?34:29),cw,square?68:58,16); ctx.fill();
+  ctx.fillStyle = '#fff6e8'; ctx.textBaseline = 'middle';
+  ctx.fillText(cap,0,2); ctx.restore();
+  ctx.textBaseline = 'alphabetic';
+
+  var by = sceneY + sceneH + (square?86:56);
+  var museX = m + (square?96:88);
+  drawMuse(ctx, museX, by - 16, square?44:32);
+  ctx.fillStyle = INK; ctx.textAlign = 'left';
+  ctx.font = '800 ' + (square?40:32) + 'px "Baloo Da 2", sans-serif';
+  ctx.fillText('Muse', museX + (square?58:44), by - 4);
+  ctx.textAlign = 'right';
+  ctx.font = '700 ' + (square?34:28) + 'px "Hind Siliguri", sans-serif';
+  ctx.fillText('📱 1080×1920 · 10–15s · Muse-এ তৈরি', W - m - 44, by - 4);
+  ctx.textAlign = 'center';
+}
+function downloadPoster(w,h,name){
+  var c = document.createElement('canvas');
+  drawPoster(c,w,h);
+  c.toBlob(function(blob){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }, 'image/png');
+}
+var preview = document.getElementById('poster');
+function renderPreview(){ drawPoster(preview, 1200, 630); }
+renderPreview();
+if(document.fonts && document.fonts.ready){ document.fonts.ready.then(renderPreview); }
+document.getElementById('dl-wide').addEventListener('click', function(){
+  downloadPoster(1200,630,'stickman-skit-studio-fb-post.png');
+});
+document.getElementById('dl-square').addEventListener('click', function(){
+  downloadPoster(1080,1080,'stickman-skit-studio-square.png');
+});
+</script>
+</body>
+</html>
